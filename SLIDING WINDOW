@@ -1,0 +1,429 @@
+THEORY:
+````text
+========================
+SLIDING WINDOW (DSA NOTES)
+========================
+
+WHAT IS SLIDING WINDOW?
+-----------------------
+Sliding Window is an optimization technique used for problems involving
+continuous (contiguous) subarrays or substrings.
+
+Instead of checking every possible subarray (O(n²)),
+we maintain a window and slide it through the array,
+reducing the complexity to O(n).
+
+------------------------------------------------------------
+
+WHEN SHOULD YOU THINK OF SLIDING WINDOW?
+----------------------------------------
+
+Look for these keywords:
+
+• Contiguous Subarray
+• Contiguous Substring
+• Maximum Sum
+• Minimum Sum
+• Longest
+• Shortest
+• At Most K
+• Exactly K
+• Without Repeating Characters
+
+If the problem is asking about a CONTIGUOUS portion of an array/string,
+Sliding Window is usually the right approach.
+
+============================================================
+TYPES OF SLIDING WINDOW
+============================================================
+
+1. Fixed Size Sliding Window
+2. Variable Size Sliding Window
+
+============================================================
+1) FIXED SIZE SLIDING WINDOW
+============================================================
+
+Window size is already given.
+
+Example:
+Find maximum sum of every subarray of size k.
+
+Example
+
+Array:
+
+2 1 5 1 3 2
+
+k = 3
+
+Windows
+
+2 1 5
+1 5 1
+5 1 3
+1 3 2
+
+We calculate every window efficiently.
+
+------------------------------------------------------------
+
+Algorithm
+
+Step 1:
+Calculate sum of first window.
+
+Step 2:
+Slide the window.
+
+Add new element.
+Remove old element.
+
+------------------------------------------------------------
+
+Code
+
+```cpp
+int sum = 0;
+
+// First window
+for(int i=0;i<k;i++)
+    sum += arr[i];
+
+int ans = sum;
+
+// Slide window
+for(int i=k;i<n;i++)
+{
+    sum += arr[i];
+    sum -= arr[i-k];
+
+    ans = max(ans,sum);
+}
+```
+
+------------------------------------------------------------
+
+Time Complexity : O(n)
+
+Space Complexity : O(1)
+
+============================================================
+2) VARIABLE SIZE SLIDING WINDOW
+============================================================
+
+Here window size changes according to a condition.
+
+Used in questions like
+
+• Longest Substring
+• Smallest Subarray
+• At Most K
+• Exactly K
+• Maximum Consecutive Ones
+• Fruits Into Basket
+
+------------------------------------------------------------
+
+Two Pointers
+
+left
+right
+
+Initially
+
+left = 0
+right = 0
+
+Window
+
+[left........right]
+
+Expand → right++
+
+Shrink ← left++
+
+============================================================
+GENERAL TEMPLATE
+============================================================
+
+```cpp
+int left = 0;
+
+for(int right = 0; right < n; right++)
+{
+    // Include current element
+
+    while(window becomes invalid)
+    {
+        // Remove left element
+
+        left++;
+    }
+
+    // Update answer
+}
+```
+
+============================================================
+HOW DOES VARIABLE WINDOW WORK?
+============================================================
+
+Example
+
+Array
+
+1 2 3 4 5
+
+Initially
+
+left = 0
+right = 0
+
+Window
+
+1
+
+Expand
+
+1 2
+
+Expand
+
+1 2 3
+
+If condition fails
+
+Shrink
+
+2 3
+
+Expand again
+
+2 3 4
+
+Continue until right reaches end.
+
+============================================================
+EXAMPLE 1
+Maximum Sum of Subarray of Size K
+============================================================
+
+Input
+
+2 1 5 1 3 2
+
+k = 3
+
+Windows
+
+2 1 5
+
+↓
+
+1 5 1
+
+↓
+
+5 1 3
+
+↓
+
+1 3 2
+
+Only one element enters and one leaves.
+
+============================================================
+EXAMPLE 2
+Longest Substring Without Repeating Characters
+============================================================
+
+Input
+
+abcabcbb
+
+Window
+
+abc
+
+Next character
+
+a
+
+Duplicate found
+
+Shrink window
+
+bc
+
+Then continue.
+
+============================================================
+EXAMPLE 3
+Fruit Into Baskets
+============================================================
+
+Input
+
+1 2 1 2 3
+
+Window
+
+1 2 1 2
+
+Contains only 2 fruit types.
+
+Next element
+
+3
+
+Now there are 3 types.
+
+Window becomes invalid.
+
+Shrink from left until only 2 types remain.
+
+============================================================
+EXAMPLE 4
+Maximum Consecutive Ones III
+============================================================
+
+Input
+
+1 1 1 0 0 0 1 1 1
+
+Window expands.
+
+If zeros become more than k,
+
+Shrink from left.
+
+============================================================
+FIXED vs VARIABLE
+============================================================
+
+FIXED
+
+• Window size never changes.
+• Add one element.
+• Remove one element.
+
+VARIABLE
+
+• Window size changes.
+• Expand until condition breaks.
+• Shrink until valid again.
+
+============================================================
+HOW TO IDENTIFY SLIDING WINDOW?
+============================================================
+
+Ask these questions:
+
+1. Is it asking for a contiguous subarray/substring?
+
+YES →
+Think Sliding Window.
+
+------------------------------------------------------------
+
+2. Is window size fixed?
+
+YES →
+
+Fixed Sliding Window.
+
+------------------------------------------------------------
+
+3. Can window expand and shrink?
+
+YES →
+
+Variable Sliding Window.
+
+============================================================
+IMPORTANT PATTERN
+============================================================
+
+Expand Window
+
+right++
+
+Shrink Window
+
+left++
+
+============================================================
+MOST IMPORTANT LEETCODE QUESTIONS
+============================================================
+
+Easy
+
+643. Maximum Average Subarray I
+
+1456. Maximum Number of Vowels in a Substring
+
+219. Contains Duplicate II
+
+------------------------------------------------------------
+
+Medium
+
+3. Longest Substring Without Repeating Characters
+
+209. Minimum Size Subarray Sum
+
+904. Fruit Into Baskets
+
+1004. Max Consecutive Ones III
+
+424. Longest Repeating Character Replacement
+
+567. Permutation in String
+
+438. Find All Anagrams in a String
+
+============================================================
+MEMORY TRICK
+============================================================
+
+Imagine a moving window.
+
++--------------------+
+|      WINDOW        |
++--------------------+
+
+Expand
+
+right++
+
+Shrink
+
+left++
+
+Instead of creating every possible subarray,
+we simply slide one window across the array.
+
+============================================================
+TIME COMPLEXITY
+============================================================
+
+Fixed Window
+
+O(n)
+
+Variable Window
+
+Usually O(n)
+
+because both pointers move only forward.
+
+============================================================
+ONE-LINE INTERVIEW DEFINITION
+============================================================
+
+Sliding Window is an optimization technique used to solve
+contiguous subarray or substring problems by maintaining a
+window and moving it efficiently instead of checking every
+possible subarray.
+````
